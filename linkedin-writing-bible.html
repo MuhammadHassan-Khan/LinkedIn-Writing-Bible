@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hassan's LinkedIn Writing Bible</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap');
+
+  :root {
+    --black: #09090B;
+    --violet: #7B2EFF;
+    --lavender: #B388FF;
+    --white: #F4F4F5;
+    --plum: #2A123D;
+    --gunmetal: #3A3A42;
+    --surface: #111113;
+    --border: #1E1E22;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* COVER */
+  .cover {
+    background: linear-gradient(135deg, var(--black) 0%, var(--plum) 50%, var(--black) 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cover::before {
+    content: '';
+    position: absolute;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(123,46,255,0.2) 0%, transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  .cover-tag {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--violet);
+    margin-bottom: 24px;
+    font-weight: 600;
+  }
+
+  .cover-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 64px;
+    font-weight: 800;
+    line-height: 1.05;
+    margin-bottom: 16px;
+  }
+
+  .cover-title span { color: var(--violet); }
+
+  .cover-sub {
+    font-size: 18px;
+    color: var(--lavender);
+    margin-bottom: 40px;
+    max-width: 500px;
+  }
+
+  .cover-meta {
+    display: flex;
+    gap: 40px;
+    font-size: 13px;
+    color: var(--gunmetal);
+  }
+
+  .cover-meta span { color: var(--white); font-weight: 600; }
+
+  /* LAYOUT */
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 40px 80px;
+  }
+
+  /* SECTION */
+  .section {
+    padding: 80px 0 0;
+    page-break-inside: avoid;
+  }
+
+  .section-number {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--violet);
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 38px;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 32px;
+  }
+
+  .section-title span { color: var(--violet); }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, var(--violet), transparent);
+    margin: 64px 0;
+  }
+
+  /* RULE CARD */
+  .rule-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--violet);
+    border-radius: 12px;
+    padding: 28px 32px;
+    margin-bottom: 20px;
+  }
+
+  .rule-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--white);
+  }
+
+  .rule-card .tag {
+    display: inline-block;
+    background: rgba(123,46,255,0.15);
+    color: var(--violet);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 4px;
+    margin-bottom: 14px;
+  }
+
+  .rule-card p { color: #9A9AA8; line-height: 1.7; margin-bottom: 12px; }
+  .rule-card p:last-child { margin-bottom: 0; }
+
+  /* HOOK CARD */
+  .hook-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .hook-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+  }
+
+  .hook-card .hook-type {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--violet);
+    margin-bottom: 10px;
+  }
+
+  .hook-card .hook-formula {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 10px;
+    line-height: 1.4;
+  }
+
+  .hook-card .hook-example {
+    font-size: 13px;
+    color: #9A9AA8;
+    font-style: italic;
+    line-height: 1.5;
+    border-left: 2px solid var(--border);
+    padding-left: 12px;
+    margin-bottom: 8px;
+  }
+
+  .hook-card .hook-example strong {
+    color: var(--lavender);
+    font-style: normal;
+  }
+
+  /* CODE BLOCK */
+  .code-block {
+    background: #0D0D10;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px 28px;
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    color: #B388FF;
+    line-height: 1.8;
+    margin: 20px 0;
+    white-space: pre-wrap;
+  }
+
+  .code-block .comment { color: var(--gunmetal); }
+  .code-block .highlight { color: var(--violet); font-weight: 700; }
+  .code-block .green { color: #4ADE80; }
+  .code-block .red { color: #F87171; }
+
+  /* CHECKLIST */
+  .checklist { list-style: none; margin: 16px 0; }
+  .checklist li {
+    padding: 8px 0;
+    padding-left: 28px;
+    position: relative;
+    color: #9A9AA8;
+    border-bottom: 1px solid var(--border);
+  }
+  .checklist li:last-child { border-bottom: none; }
+  .checklist li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--violet);
+    font-weight: 700;
+  }
+  .checklist li strong { color: var(--white); }
+
+  /* TEMPLATE BLOCK */
+  .template {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 28px;
+  }
+
+  .template-header {
+    background: rgba(123,46,255,0.1);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .template-header h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  .template-header .badge {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--violet);
+    background: rgba(123,46,255,0.15);
+    padding: 4px 10px;
+    border-radius: 4px;
+  }
+
+  .template-body {
+    padding: 24px;
+    font-size: 14px;
+    line-height: 1.9;
+    color: #C4C4CC;
+  }
+
+  .template-body .slot {
+    color: var(--violet);
+    font-weight: 700;
+    background: rgba(123,46,255,0.1);
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+  }
+
+  /* BIG QUOTE */
+  .big-quote {
+    border-left: 4px solid var(--violet);
+    padding: 20px 28px;
+    margin: 32px 0;
+    background: rgba(123,46,255,0.05);
+    border-radius: 0 12px 12px 0;
+  }
+
+  .big-quote p {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--white);
+  }
+
+  .big-quote p span { color: var(--violet); }
+
+  /* STAT ROW */
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin: 32px 0;
+  }
+
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    text-align: center;
+  }
+
+  .stat-card .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 40px;
+    font-weight: 800;
+    color: var(--violet);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .stat-card .stat-label {
+    font-size: 12px;
+    color: #9A9AA8;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* DO/DONT */
+  .do-dont {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 24px 0;
+  }
+
+  .do-box, .dont-box {
+    border-radius: 12px;
+    padding: 24px;
+  }
+
+  .do-box {
+    background: rgba(74, 222, 128, 0.05);
+    border: 1px solid rgba(74, 222, 128, 0.2);
+  }
+
+  .dont-box {
+    background: rgba(248, 113, 113, 0.05);
+    border: 1px solid rgba(248, 113, 113, 0.2);
+  }
+
+  .do-box h4 { color: #4ADE80; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 16px; }
+  .dont-box h4 { color: #F87171; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 16px; }
+
+  .do-box li, .dont-box li {
+    list-style: none;
+    font-size: 14px;
+    padding: 6px 0;
+    padding-left: 20px;
+    position: relative;
+    color: #9A9AA8;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+  .do-box li:last-child, .dont-box li:last-child { border-bottom: none; }
+  .do-box li::before { content: '✓'; position: absolute; left: 0; color: #4ADE80; }
+  .dont-box li::before { content: '✗'; position: absolute; left: 0; color: #F87171; }
+
+  /* ANATOMY BLOCK */
+  .anatomy {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin: 24px 0;
+  }
+
+  .anatomy-row {
+    display: flex;
+    align-items: stretch;
+    border-bottom: 1px solid var(--border);
+  }
+  .anatomy-row:last-child { border-bottom: none; }
+
+  .anatomy-label {
+    width: 140px;
+    min-width: 140px;
+    background: rgba(123,46,255,0.08);
+    padding: 20px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .anatomy-label .label-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--violet);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .anatomy-label .label-pct {
+    font-size: 11px;
+    color: var(--gunmetal);
+    margin-top: 2px;
+  }
+
+  .anatomy-content {
+    flex: 1;
+    padding: 20px 24px;
+  }
+
+  .anatomy-content .ac-title {
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 4px;
+    font-size: 14px;
+  }
+
+  .anatomy-content p {
+    font-size: 13px;
+    color: #9A9AA8;
+    line-height: 1.6;
+  }
+
+  /* TRIGGER GRID */
+  .trigger-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin: 20px 0;
+  }
+
+  .trigger-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+  }
+
+  .trigger-card .t-icon {
+    font-size: 24px;
+    margin-bottom: 10px;
+  }
+
+  .trigger-card h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--white);
+  }
+
+  .trigger-card p {
+    font-size: 13px;
+    color: #9A9AA8;
+    line-height: 1.5;
+  }
+
+  /* PAGE BREAK */
+  @media print {
+    .page-break { page-break-before: always; }
+    .cover { min-height: 100vh; }
+  }
+
+  /* TABLE OF CONTENTS */
+  .toc {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 32px;
+    margin: 40px 0 0;
+  }
+
+  .toc h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--violet);
+    margin-bottom: 20px;
+  }
+
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+  .toc-item:last-child { border-bottom: none; }
+  .toc-item .toc-title { color: var(--white); font-weight: 500; }
+  .toc-item .toc-num {
+    font-family: 'Syne', sans-serif;
+    color: var(--violet);
+    font-weight: 700;
+    font-size: 18px;
+  }
+
+  /* HIGHLIGHT BOX */
+  .highlight-box {
+    background: linear-gradient(135deg, rgba(123,46,255,0.15), rgba(42,18,61,0.5));
+    border: 1px solid rgba(123,46,255,0.3);
+    border-radius: 14px;
+    padding: 28px 32px;
+    margin: 28px 0;
+  }
+
+  .highlight-box h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 12px;
+    color: var(--white);
+  }
+
+  .highlight-box p { color: #B388FF; font-size: 14px; }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-tag">Hassan Khan · Personal Brand</div>
+  <h1 class="cover-title">LinkedIn<br><span>Writing Bible</span></h1>
+  <p class="cover-sub">Every hook, rule, template, and trigger you need to write posts that stop the scroll and build your brand.</p>
+  <div class="cover-meta">
+    <div>Sections <span>08</span></div>
+    <div>Hook Formulas <span>20+</span></div>
+    <div>Templates <span>12+</span></div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- TOC -->
+  <div class="toc">
+    <h3>Table of Contents</h3>
+    <div class="toc-item"><span class="toc-title">The Anatomy of a Viral Post</span><span class="toc-num">01</span></div>
+    <div class="toc-item"><span class="toc-title">Hook Formulas — 20+ Types</span><span class="toc-num">02</span></div>
+    <div class="toc-item"><span class="toc-title">Body Writing Rules</span><span class="toc-num">03</span></div>
+    <div class="toc-item"><span class="toc-title">Formatting Rules</span><span class="toc-num">04</span></div>
+    <div class="toc-item"><span class="toc-title">CTA Framework</span><span class="toc-num">05</span></div>
+    <div class="toc-item"><span class="toc-title">Viral Triggers</span><span class="toc-num">06</span></div>
+    <div class="toc-item"><span class="toc-title">Post Templates by Content Pillar</span><span class="toc-num">07</span></div>
+    <div class="toc-item"><span class="toc-title">Voice & Tone Rules</span><span class="toc-num">08</span></div>
+  </div>
+
+  <!-- SECTION 01 -->
+  <div class="section">
+    <div class="section-number">Section 01</div>
+    <h2 class="section-title">The Anatomy of a <span>Viral Post</span></h2>
+
+    <p style="color:#9A9AA8; margin-bottom: 28px;">Every post that blows up on LinkedIn has the same skeleton. The words change. The topic changes. The skeleton never does. Master this — and you can write anything.</p>
+
+    <div class="anatomy">
+      <div class="anatomy-row">
+        <div class="anatomy-label">
+          <div class="label-name">Hook</div>
+          <div class="label-pct">First 2 lines</div>
+        </div>
+        <div class="anatomy-content">
+          <div class="ac-title">Stop the scroll — force the "see more" click</div>
+          <p>This is the ONLY thing that matters first. Nobody reads your post if the first 2 lines don't grab them. Short. Bold. Unexpected. Creates a gap they must fill.</p>
+        </div>
+      </div>
+      <div class="anatomy-row">
+        <div class="anatomy-label">
+          <div class="label-name">Opening</div>
+          <div class="label-pct">Lines 3–6</div>
+        </div>
+        <div class="anatomy-content">
+          <div class="ac-title">Expand the curiosity. Don't answer yet.</div>
+          <p>Set up the problem or tension. Make them feel it. This is where you create the need to keep reading. Agitate the pain or promise before delivering.</p>
+        </div>
+      </div>
+      <div class="anatomy-row">
+        <div class="anatomy-label">
+          <div class="label-name">Body</div>
+          <div class="label-pct">Middle section</div>
+        </div>
+        <div class="anatomy-content">
+          <div class="ac-title">Deliver the value. Teach the thing.</div>
+          <p>This is where you give them what you promised. Lists, frameworks, steps, comparisons — organized clearly. Every line earns its place. Cut anything that slows down.</p>
+        </div>
+      </div>
+      <div class="anatomy-row">
+        <div class="anatomy-label">
+          <div class="label-name">Resolution</div>
+          <div class="label-pct">2nd last block</div>
+        </div>
+        <div class="anatomy-content">
+          <div class="ac-title">Land the insight. The "so what."</div>
+          <p>Tie it back. Give them the key takeaway in one line. This is what they remember and share. Make it quotable.</p>
+        </div>
+      </div>
+      <div class="anatomy-row">
+        <div class="anatomy-label">
+          <div class="label-name">CTA</div>
+          <div class="label-pct">Last section</div>
+        </div>
+        <div class="anatomy-content">
+          <div class="ac-title">Tell them exactly what to do next.</div>
+          <p>Follow. Repost. Comment. DM. One clear action per post. Never two. P.S. line adds a bonus trigger for extra engagement.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="stat-row">
+      <div class="stat-card">
+        <div class="stat-num">80%</div>
+        <div class="stat-label">Read only the hook</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">15%</div>
+        <div class="stat-label">Click "see more"</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">5%</div>
+        <div class="stat-label">Engage actively</div>
+      </div>
+    </div>
+
+    <div class="big-quote">
+      <p>"If your hook fails, <span>nothing else matters.</span> Write 10 hooks before you write the rest of the post."</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- SECTION 02 -->
+  <div class="section">
+    <div class="section-number">Section 02</div>
+    <h2 class="section-title">Hook Formulas — <span>20+ Types</span></h2>
+
+    <p style="color:#9A9AA8; margin-bottom: 32px;">These are the exact patterns that viral posts use. Learn the formula, fill in your topic, rewrite in your voice. Never start a post without first picking which hook type you're using.</p>
+
+    <div class="hook-grid">
+
+      <div class="hook-card">
+        <div class="hook-type">Type 01 — Contrast Hook</div>
+        <div class="hook-formula">[What everyone does.]<br>[What actually works.]</div>
+        <div class="hook-example"><strong>Example:</strong> Most people use AI to write content.<br>I use AI to build systems that write content for me.</div>
+      </div>
+
+      <div class="hook-card">
+        <div class="hook-type">Type 02 — Bold Number Hook</div>
+        <div class="hook-formula">I [did X] in [timeframe].<br>Here's exactly how:</div>
+        <div class="hook-example"><strong>Example:</strong> I built 3 AI automation systems last week.<br>Here's exactly how:</div>
+      </div>
+
+      <div class="hook-card">
+        <div class="hook-type">Type 03 — Controversy Hook</div>
+        <div class="hook-formula">[Popular belief] is wrong.<br>Here's the truth:</div>
+        <div class="hook-example"><strong>Example:</strong> AI tools won't replace you.<br>People using AI will.</div>
+      </div>
+
+      <div class="hook-card">
+        <div class="hook-type">Type 04 — Personal Stakes Hook</div>
+        <div class="hook-formula">I'm [age/status].<br>I [unexpected achievement].</div>
+        <div class="hook-example"><strong>Example:</strong> I'm 18 years old.<br>I run 2 AI companies.</div>
+      </div>
+
+      <div class="hook-card">
+        <div class="hook-type">Type 05 — Mistake Hook</div>
+        <div class="hook-formula">I wasted [time/money] on [X].<br>Don't make my mistake.</div>
+        <div class="hook-example"><strong>Example:</strong> I wasted 3 months building the wrong AI tool.<br>Don't make my mistake.</div>
+      </div>
+
+      <div class="hook-card">
+        <div class="hook-type">Type 06 — List Promise Hook</div>
+        <div class="hook-formula">[Number] [things] that [big outcome].<br>(Most people only know [smaller number].)</div>
+        <div class="hook-example"><strong>Example:</strong> 7 AI automation tools that save 20+ hours/week.<br>(Most people only use 2.)</div>
+      </div>
+
+      <div class="hook-card">
+        <div class="hook-type">Type 07 — Observation Hook</div>
+        <div class="hook-formula">I've noticed something.<br>[Surprising observation].</div>
+        <div class="hook-example"><strong>Example:</strong> I've noticed something.<br>The businesses ignoring AI are the loudest about being busy.</div>
+      </div>
+
+      <div class="hook-card">
+        <div class="hook-type">Type 08 — Permission Hook</div>
+        <div class="hook-formula">Nobody told me [truth].<br>So I'm telling you.</div>
+        <div class="hook-example"><strong>Example:</strong> Nobody told me building a business at 18 would feel like this.<br>So I'm telling you.</div>
+      </div>
+
+      <div class="hook-card">
+        <div class="hook-type">Type 09 — Then vs Now Hook</div>
+        <div class="hook-formula">[Time ago]: [bad situation]<br>Today: [dramatically better situation]</div>
+        <div class="hook-example"><strong>Example:</strong> 6 months ago: learning AI from YouTube.<br>Today: running an AI agency with real clients.</div>
+      </div>
+
+      <div class="hook-card">
+        <div class="hook-type">Type 10 — Question Hook</div>
+        <div class="hook-formula">What if [your biggest assumption] is wrong?</div>
+        <div class="hook-example"><strong>Example:</strong> What if your business doesn't need more employees?<br>It needs better AI systems.</div>
+      </div>
+
+      <div class="hook-card">
+        <div class="hook-type">Type 11 — Pattern Interrupt Hook</div>
+        <div class="hook-formula">Stop.<br>[One unexpected line that reframes everything].</div>
+        <div class="hook-example"><strong>Example:</strong> Stop.<br>You don't have a time problem. You have an automation problem.</div>
+      </div>
+
+      <div class="hook-card">
+        <div class="hook-type">Type 12 — Confession Hook</div>
+        <div class="hook-formula">I used to believe [common belief].<br>I was completely wrong.</div>
+        <div class="hook-example"><strong>Example:</strong> I used to think you needed funding to build a real company.<br>I was completely wrong.</div>
+      </div>
+
+      <div class="hook-card">
+        <div class="hook-type">Type 13 — Warning Hook</div>
+        <div class="hook-formula">If you're doing [X], stop.<br>Here's why it's costing you [result].</div>
+        <div class="hook-example"><strong>Example:</strong> If you're still manually editing product photos, stop.<br>It's costing you 15+ hours every week.</div>
+      </div>
+
+      <div class="hook-card">
+        <div class="hook-type">Type 14 — Prediction Hook</div>
+        <div class="hook-formula">In [timeframe], [industry/thing] will look nothing like it does today.<br>Here's what's coming:</div>
+        <div class="hook-example"><strong>Example:</strong> In 12 months, AI agents will handle 70% of business operations.<br>Here's what that actually means:</div>
+      </div>
+
+      <div class="hook-card">
+        <div class="hook-type">Type 15 — Proof Hook</div>
+        <div class="hook-formula">[Specific result] in [specific timeframe].<br>No [common excuse]. No [other excuse]. Just [method].</div>
+        <div class="hook-example"><strong>Example:</strong> First client. First revenue. In 30 days.<br>No team. No funding. Just one AI system.</div>
+      </div>
+
+      <div class="hook-card">
+        <div class="hook-type">Type 16 — Curiosity Gap Hook</div>
+        <div class="hook-formula">The [thing] that [achieved result] wasn't [what they expect].<br>It was [unexpected answer].</div>
+        <div class="hook-example"><strong>Example:</strong> The thing that 10x'd our client results wasn't better AI.<br>It was a better prompt framework.</div>
+      </div>
+
+      <div class="hook-card">
+        <div class="hook-type">Type 17 — Ranking Hook</div>
+        <div class="hook-formula">I rebuilt my entire [X] for [year].<br>[Number] [categories], the winner each time:</div>
+        <div class="hook-example"><strong>Example:</strong> I rebuilt my entire AI workflow for 2025.<br>8 categories. One winner each round:</div>
+      </div>
+
+      <div class="hook-card">
+        <div class="hook-type">Type 18 — Failure Hook</div>
+        <div class="hook-formula">My [thing] failed.<br>Here's what I learned:</div>
+        <div class="hook-example"><strong>Example:</strong> My first AI pitch failed in 60 seconds.<br>Here's what I learned:</div>
+      </div>
+
+      <div class="hook-card">
+        <div class="hook-type">Type 19 — Milestone Hook</div>
+        <div class="hook-formula">[Milestone achieved].<br>Here's what nobody tells you about [journey]:</div>
+        <div class="hook-example"><strong>Example:</strong> Won a national hackathon at 17.<br>Here's what nobody tells you about what comes after:</div>
+      </div>
+
+      <div class="hook-card">
+        <div class="hook-type">Type 20 — Direct Address Hook</div>
+        <div class="hook-formula">If you're a [specific person] trying to [goal]:<br>Read this.</div>
+        <div class="hook-example"><strong>Example:</strong> If you're a Pakistani business owner still doing things manually:<br>Read this.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- SECTION 03 -->
+  <div class="section">
+    <div class="section-number">Section 03</div>
+    <h2 class="section-title">Body Writing <span>Rules</span></h2>
+
+    <div class="rule-card">
+      <div class="tag">Rule 01</div>
+      <h3>One idea per sentence.</h3>
+      <p>Never combine two thoughts in one sentence. Each sentence should do one job. If you can split it — split it. Short sentences create rhythm. Rhythm creates momentum. Momentum keeps people reading.</p>
+    </div>
+
+    <div class="rule-card">
+      <div class="tag">Rule 02</div>
+      <h3>White space is not empty space.</h3>
+      <p>Every 2–3 lines = one paragraph break. Maximum. LinkedIn compresses text — what looks spacious in your editor looks like a wall on mobile. Break it up aggressively. White space makes people feel like the post is easy to read.</p>
+    </div>
+
+    <div class="rule-card">
+      <div class="tag">Rule 03</div>
+      <h3>Specificity beats generality every time.</h3>
+      <p>Don't say "save time." Say "save 15 hours per week." Don't say "I learned a lot." Say "I learned one thing that changed how I build." Specific numbers, specific tools, specific results — these are what make posts credible and shareable.</p>
+    </div>
+
+    <div class="rule-card">
+      <div class="tag">Rule 04</div>
+      <h3>Teach a framework, not just facts.</h3>
+      <p>Facts are forgettable. Frameworks are shareable. When you structure knowledge into steps, levels, or named systems — it becomes something people can apply AND share. "Here's my 3-step X system" outperforms "here are 3 tips about X" every time.</p>
+    </div>
+
+    <div class="rule-card">
+      <div class="tag">Rule 05</div>
+      <h3>Create a loop — open it, then close it.</h3>
+      <p>The hook opens a curiosity loop. The body should keep that tension alive. Don't answer too early. Make them feel the gap. Every section should make them feel: "okay but what's the actual answer?" Close it definitively at the resolution. This is what makes people read to the end.</p>
+    </div>
+
+    <div class="rule-card">
+      <div class="tag">Rule 06</div>
+      <h3>Write for the skimmer, reward the reader.</h3>
+      <p>Most people skim. Make your post skimmable — bold first words of bullets, short sections, clear subpoints. But reward the full reader with depth, nuance, and the real insight. Both audiences should leave satisfied.</p>
+    </div>
+
+    <div class="rule-card">
+      <div class="tag">Rule 07</div>
+      <h3>Cut the first line. Then cut the second.</h3>
+      <p>After you write a post — delete the first line. Then delete the second. 90% of the time, your post actually starts at line 3. The first two lines are usually warm-up. Cut them. Start where the fire is.</p>
+    </div>
+
+    <div class="rule-card">
+      <div class="tag">Rule 08</div>
+      <h3>End every section with forward momentum.</h3>
+      <p>The last sentence of each paragraph should pull them into the next one. Not a summary — a setup. Don't close the thought completely until the very end. Each section should feel like a door opening, not closing.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- SECTION 04 -->
+  <div class="section">
+    <div class="section-number">Section 04</div>
+    <h2 class="section-title">Formatting <span>Rules</span></h2>
+
+    <div class="do-dont">
+      <div class="do-box">
+        <h4>✓ Do This</h4>
+        <ul>
+          <li>Max 3 lines per paragraph</li>
+          <li>Use → for bullet lists</li>
+          <li>Use ✦ or • for visual variety</li>
+          <li>One blank line between paragraphs</li>
+          <li>Bold key phrases with **text**</li>
+          <li>Use CAPS sparingly for emphasis</li>
+          <li>Numbers always in numerals (7, not seven)</li>
+          <li>End with a P.S. line</li>
+          <li>Short words over long words</li>
+          <li>Symbols for visual breaks (—, ·, |)</li>
+        </ul>
+      </div>
+      <div class="dont-box">
+        <h4>✗ Never Do This</h4>
+        <ul>
+          <li>Walls of text (5+ line paragraphs)</li>
+          <li>Starting with "I am excited to..."</li>
+          <li>Using hashtags in the middle of text</li>
+          <li>More than 5 hashtags total</li>
+          <li>Tagging people who didn't contribute</li>
+          <li>Posting a link in the first comment as default</li>
+          <li>Passive voice ("it was decided")</li>
+          <li>Corporate buzzwords (synergy, leverage, pivot)</li>
+          <li>Humble bragging without the value</li>
+          <li>Two CTAs in one post</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="highlight-box">
+      <h3>The LinkedIn Format Blueprint</h3>
+      <p>Hook (2 short lines) → blank line → Opening tension (2–3 lines) → blank line → Body bullets or steps → blank line → Resolution insight (1–2 lines) → blank line → CTA → blank line → P.S. line → blank line → 3–5 hashtags</p>
+    </div>
+
+    <div class="code-block"><span class="comment">// EXAMPLE FORMAT — copy this structure every time</span>
+
+<span class="highlight">Most businesses are using AI wrong.</span>           ← HOOK LINE 1
+<span class="highlight">Here's what they should do instead:</span>          ← HOOK LINE 2
+
+[blank line]
+
+They download tools. Type random prompts.          ← OPENING TENSION
+Paste the output. Call it "using AI."
+That's not a system. That's a slot machine.
+
+[blank line]
+
+The fix is simpler than you think:                 ← BODY
+
+<span class="green">→ Step 1: Map your repetitive tasks</span>
+<span class="green">→ Step 2: Build one AI workflow per task</span>
+<span class="green">→ Step 3: Connect them into a pipeline</span>
+<span class="green">→ Step 4: Let it run while you focus on growth</span>
+
+[blank line]
+
+AI isn't magic. It's infrastructure.              ← RESOLUTION
+Build it right, and it works without you.
+
+[blank line]
+
+Follow me for systems that actually scale. ♻️    ← CTA
+
+P.S. Which task would you automate first?         ← P.S. ENGAGEMENT
+
+<span class="highlight">#AgenticAI #AIAutomation #BuildInPublic</span>       ← HASHTAGS</div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- SECTION 05 -->
+  <div class="section">
+    <div class="section-number">Section 05</div>
+    <h2 class="section-title">CTA <span>Framework</span></h2>
+
+    <p style="color:#9A9AA8; margin-bottom: 28px;">Your CTA determines what happens after someone finishes reading. Without it, they scroll away. A good CTA turns readers into followers, followers into clients.</p>
+
+    <div class="rule-card">
+      <div class="tag">CTA Type 01 — Audience Builder</div>
+      <h3>Use when: you want followers</h3>
+      <p>"Follow me for [specific value proposition]. I post [frequency] about [topic]."</p>
+      <p><em style="color:#7B2EFF">Example: "Follow me for AI automation systems that actually make money. I post 4x a week about building with Agentic AI."</em></p>
+    </div>
+
+    <div class="rule-card">
+      <div class="tag">CTA Type 02 — Repost Driver</div>
+      <h3>Use when: you want reach</h3>
+      <p>"♻️ Repost this to help someone [achieve outcome] / [avoid mistake]."</p>
+      <p><em style="color:#7B2EFF">Example: "♻️ Repost this to help a founder stop wasting time on AI tools that don't work."</em></p>
+    </div>
+
+    <div class="rule-card">
+      <div class="tag">CTA Type 03 — Comment Trigger</div>
+      <h3>Use when: you want engagement (algorithm boost)</h3>
+      <p>"P.S. [Question that's easy to answer]?"</p>
+      <p><em style="color:#7B2EFF">Example: "P.S. What's one task in your business you wish AI could handle?"</em></p>
+    </div>
+
+    <div class="rule-card">
+      <div class="tag">CTA Type 04 — Client Magnet</div>
+      <h3>Use when: you want leads</h3>
+      <p>"If you want [result] for your business — DM me '[keyword]' and I'll show you how."</p>
+      <p><em style="color:#7B2EFF">Example: "If you want an AI automation system built for your business — DM me 'BUILD' and I'll show you exactly how it works."</em></p>
+    </div>
+
+    <div class="rule-card">
+      <div class="tag">CTA Type 05 — Resource CTA</div>
+      <h3>Use when: you have something to share</h3>
+      <p>"Full guide here → [link]. ♻️ Repost to help someone in your network."</p>
+    </div>
+
+    <div class="big-quote">
+      <p>"One CTA per post. Always. Two CTAs = <span>zero action.</span>"</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- SECTION 06 -->
+  <div class="section">
+    <div class="section-number">Section 06</div>
+    <h2 class="section-title">Viral <span>Triggers</span></h2>
+
+    <p style="color:#9A9AA8; margin-bottom: 28px;">These are the psychological and algorithmic forces that make posts spread. Build at least one of these into every post.</p>
+
+    <div class="trigger-grid">
+      <div class="trigger-card">
+        <div class="t-icon">🎯</div>
+        <h4>Specificity</h4>
+        <p>Exact numbers, specific tools, real results. "7 tools" beats "some tools." "Saved 14 hours" beats "saved time." Specific = credible = shareable.</p>
+      </div>
+      <div class="trigger-card">
+        <div class="t-icon">🔥</div>
+        <h4>Controversy</h4>
+        <p>A bold opinion people disagree with. Makes people comment to argue — comments = algorithmic rocket fuel. Be bold but back it up with logic.</p>
+      </div>
+      <div class="trigger-card">
+        <div class="t-icon">💡</div>
+        <h4>Utility</h4>
+        <p>Posts people screenshot and save. Step-by-step systems, tool lists, templates, frameworks. "Save this for later" is the highest compliment.</p>
+      </div>
+      <div class="trigger-card">
+        <div class="t-icon">😮</div>
+        <h4>Surprise</h4>
+        <p>Reveal something unexpected. Flip a common assumption. The brain is wired to stop at "wait, that can't be right." Make them question something they believed.</p>
+      </div>
+      <div class="trigger-card">
+        <div class="t-icon">❤️</div>
+        <h4>Identity</h4>
+        <p>Posts people share because sharing it says something about them. "This is me." "I think this too." Make your reader feel understood — they'll share it to show others who they are.</p>
+      </div>
+      <div class="trigger-card">
+        <div class="t-icon">📖</div>
+        <h4>Story</h4>
+        <p>A real moment with a beginning, tension, and resolution. Not "I learned X." But "The moment I realized X changed everything." Story releases dopamine. Dopamine = shares.</p>
+      </div>
+      <div class="trigger-card">
+        <div class="t-icon">⚠️</div>
+        <h4>Fear of Missing Out</h4>
+        <p>What happens if they don't act? What are they losing right now by not knowing this? FOMO makes people act and share so their network doesn't miss out either.</p>
+      </div>
+      <div class="trigger-card">
+        <div class="t-icon">🏆</div>
+        <h4>Social Proof</h4>
+        <p>Real results, real numbers, real milestones. Not "I'm good at AI." But "We saved this client 20 hours/week using this exact system." Results speak louder than claims.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- SECTION 07 -->
+  <div class="section">
+    <div class="section-number">Section 07</div>
+    <h2 class="section-title">Post Templates by <span>Content Pillar</span></h2>
+
+    <p style="color:#9A9AA8; margin-bottom: 32px;">Ready-to-fill templates for each of your 4 content pillars. Replace the [brackets] with your specifics.</p>
+
+    <!-- Pillar 1 -->
+    <div class="template">
+      <div class="template-header">
+        <h3>Pillar 1 — Teach AI</h3>
+        <span class="badge">40% of content</span>
+      </div>
+      <div class="template-body">
+        <strong style="color:var(--lavender)">Template A — The System Reveal</strong><br><br>
+        Most people use <span class="slot">[tool]</span> like a <span class="slot">[wrong way]</span>.<br>
+        Here's how I actually use it:<br><br>
+        <span class="slot">[Context — why this matters]</span><br><br>
+        The system I built:<br>
+        → Step 1: <span class="slot">[step]</span><br>
+        → Step 2: <span class="slot">[step]</span><br>
+        → Step 3: <span class="slot">[step]</span><br>
+        → Step 4: <span class="slot">[step]</span><br><br>
+        Result: <span class="slot">[specific outcome]</span><br><br>
+        This isn't a hack. It's a system.<br>
+        Build it once. It works forever.<br><br>
+        Follow me for AI systems that actually work. ♻️<br>
+        P.S. What would you automate first?<br><br>
+        <span style="color:var(--violet)">#AgenticAI #AIAutomation #BuildInPublic</span>
+      </div>
+    </div>
+
+    <div class="template">
+      <div class="template-header">
+        <h3>Pillar 1 — Teach AI</h3>
+        <span class="badge">Tool Comparison</span>
+      </div>
+      <div class="template-body">
+        <strong style="color:var(--lavender)">Template B — The Tool List</strong><br><br>
+        I rebuilt my entire <span class="slot">[workflow type]</span> this year.<br>
+        <span class="slot">[Number]</span> categories. One winner each:<br><br>
+        ✦ <span class="slot">[Job]</span>: <span class="slot">[old tool]</span> → <span class="slot">[new winner]</span><br>
+        ✦ <span class="slot">[Job]</span>: <span class="slot">[old tool]</span> → <span class="slot">[new winner]</span><br>
+        ✦ <span class="slot">[Job]</span>: <span class="slot">[old tool]</span> → <span class="slot">[new winner]</span><br>
+        ✦ <span class="slot">[Job]</span>: <span class="slot">[old tool]</span> → <span class="slot">[new winner]</span><br><br>
+        The old tools aren't dead.<br>
+        The new ones just pull ahead.<br><br>
+        Pick one job. Switch it this week.<br>
+        That's how the stack compounds.<br><br>
+        ♻️ Repost to help someone in your network.<br>
+        P.S. Which one would you switch first?<br><br>
+        <span style="color:var(--violet)">#AgenticAI #GenerativeAI #AITools</span>
+      </div>
+    </div>
+
+    <!-- Pillar 2 -->
+    <div class="template">
+      <div class="template-header">
+        <h3>Pillar 2 — Build In Public</h3>
+        <span class="badge">25% of content</span>
+      </div>
+      <div class="template-body">
+        <strong style="color:var(--lavender)">Template — The Weekly Update</strong><br><br>
+        Week <span class="slot">[number]</span> of building <span class="slot">[FrameFast / Amplifier Studio]</span> in public.<br><br>
+        What happened:<br>
+        → <span class="slot">[win or milestone]</span><br>
+        → <span class="slot">[challenge or obstacle]</span><br>
+        → <span class="slot">[what I tried]</span><br>
+        → <span class="slot">[what I learned]</span><br><br>
+        The real lesson:<br>
+        <span class="slot">[One-line insight that applies to anyone building]</span><br><br>
+        I'm sharing every step — the good and the ugly.<br>
+        Follow along if you're building something too.<br><br>
+        P.S. <span class="slot">[Question for the audience about their experience]</span><br><br>
+        <span style="color:var(--violet)">#BuildInPublic #AIAgents #Entrepreneurship</span>
+      </div>
+    </div>
+
+    <!-- Pillar 3 -->
+    <div class="template">
+      <div class="template-header">
+        <h3>Pillar 3 — Hot Takes</h3>
+        <span class="badge">20% of content</span>
+      </div>
+      <div class="template-body">
+        <strong style="color:var(--lavender)">Template — The Unpopular Opinion</strong><br><br>
+        <span class="slot">[Bold controversial statement]</span>.<br>
+        And I'll prove it.<br><br>
+        Here's what most people get wrong:<br>
+        <span class="slot">[Common belief]</span>.<br><br>
+        Here's what's actually true:<br>
+        → <span class="slot">[truth 1]</span><br>
+        → <span class="slot">[truth 2]</span><br>
+        → <span class="slot">[truth 3]</span><br><br>
+        <span class="slot">[One-line knockout that ties it together]</span>.<br><br>
+        Agree or disagree? Tell me below.<br>
+        ♻️ Repost if this made you think differently.<br><br>
+        <span style="color:var(--violet)">#AgenticAI #AIAutomation #HotTake</span>
+      </div>
+    </div>
+
+    <!-- Pillar 4 -->
+    <div class="template">
+      <div class="template-header">
+        <h3>Pillar 4 — Personal Story</h3>
+        <span class="badge">15% of content</span>
+      </div>
+      <div class="template-body">
+        <strong style="color:var(--lavender)">Template — The Turning Point Story</strong><br><br>
+        <span class="slot">[Specific moment or scene — time, place, what was happening]</span>.<br><br>
+        That's when I realized:<br>
+        <span class="slot">[The insight that changed everything]</span>.<br><br>
+        Before that moment, I was <span class="slot">[old belief/behavior]</span>.<br>
+        After it, I started <span class="slot">[new approach]</span>.<br><br>
+        The result: <span class="slot">[specific outcome]</span>.<br><br>
+        If you're still <span class="slot">[old behavior]</span> — I get it.<br>
+        I was there too.<br>
+        But there's a better way.<br><br>
+        Follow me. I'm sharing everything I learn.<br>
+        P.S. <span class="slot">[Personal question that invites their story]</span><br><br>
+        <span style="color:var(--violet)">#BuildInPublic #AIJourney #Entrepreneurship</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- SECTION 08 -->
+  <div class="section">
+    <div class="section-number">Section 08</div>
+    <h2 class="section-title">Voice & Tone <span>Rules</span></h2>
+
+    <p style="color:#9A9AA8; margin-bottom: 28px;">This is what makes YOU sound like you — not like every other AI creator. Your voice is your most valuable asset. These rules protect it.</p>
+
+    <div class="rule-card">
+      <div class="tag">Voice Rule 01</div>
+      <h3>Be the builder, not the expert.</h3>
+      <p>Experts talk about what they know. Builders talk about what they're doing. "Here's what I learned while building X" hits harder than "here's what you should know about X." You're in the trenches — write from there.</p>
+    </div>
+
+    <div class="rule-card">
+      <div class="tag">Voice Rule 02</div>
+      <h3>Confident without arrogance.</h3>
+      <p>Don't hedge everything ("I think maybe possibly this might work..."). State things clearly. But don't claim to have all the answers. The sweet spot: "Here's what worked for me. Test it yourself."</p>
+    </div>
+
+    <div class="rule-card">
+      <div class="tag">Voice Rule 03</div>
+      <h3>Simple words. Deep ideas.</h3>
+      <p>Your superpower is making Agentic AI understandable. Never use a complex word when a simple one works. "Orchestration layer" → "the system that connects your AI tools." Complexity is not intelligence. Clarity is.</p>
+    </div>
+
+    <div class="rule-card">
+      <div class="tag">Voice Rule 04</div>
+      <h3>Real over polished.</h3>
+      <p>Don't write posts that sound like press releases. Share real moments, real numbers, real mistakes. Polish kills relatability. The slightly imperfect post that feels real will outperform the perfect post that feels corporate.</p>
+    </div>
+
+    <div class="rule-card">
+      <div class="tag">Voice Rule 05</div>
+      <h3>Your age is an asset — not a disclaimer.</h3>
+      <p>Never apologize for being 18. Never say "for someone my age." You've built two ventures, won a national hackathon, and are building in one of the most important fields in the world. Write like someone who knows that.</p>
+    </div>
+
+    <div class="do-dont">
+      <div class="do-box">
+        <h4>✓ Your Voice Sounds Like</h4>
+        <ul>
+          <li>"I built this last week and here's what happened"</li>
+          <li>"Most people miss this completely"</li>
+          <li>"Here's the actual system I use"</li>
+          <li>"This failed — and I'm glad it did"</li>
+          <li>"Stop doing X. Start doing Y."</li>
+          <li>"I'm 18 and I'm building anyway."</li>
+        </ul>
+      </div>
+      <div class="dont-box">
+        <h4>✗ Your Voice Never Sounds Like</h4>
+        <ul>
+          <li>"Excited to share this incredible journey"</li>
+          <li>"Grateful for this amazing opportunity"</li>
+          <li>"As a young entrepreneur, I believe..."</li>
+          <li>"It is important to note that..."</li>
+          <li>"Leveraging synergies in the AI space"</li>
+          <li>"Please like and share for more content"</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="highlight-box">
+      <h3>Your Unique Positioning Statement</h3>
+      <p>"18-year-old Pakistani AI builder sharing everything I learn while building two real AI ventures — FrameFast and Amplifier Studio. No guru energy. No fluff. Just what actually works in Agentic AI, automation, and building in public."</p>
+    </div>
+
+    <div style="text-align:center; padding: 60px 0 20px;">
+      <div style="font-family:'Syne',sans-serif; font-size:32px; font-weight:800; margin-bottom:12px;">Now go write. 🚀</div>
+      <p style="color:#9A9AA8; font-size:15px;">Pick a hook. Pick a template. Fill it with your truth.<br>That's the whole game.</p>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
